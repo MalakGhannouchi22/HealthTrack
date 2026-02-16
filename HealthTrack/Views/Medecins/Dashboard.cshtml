@@ -1,0 +1,289 @@
+@{
+    ViewData["Title"] = "Tableau de bord - Médecin";
+    var rendezVousAVenir = ViewBag.RendezVousAVenir as List<HealthTrack.Models.RendezVous> ?? new List<HealthTrack.Models.RendezVous>();
+    var rendezVousPasses = ViewBag.RendezVousPasses as List<HealthTrack.Models.RendezVous> ?? new List<HealthTrack.Models.RendezVous>();
+    var rendezVousTermines = ViewBag.RendezVousTermines as List<HealthTrack.Models.RendezVous> ?? new List<HealthTrack.Models.RendezVous>();
+    var rendezVousAnnules = ViewBag.RendezVousAnnules as List<HealthTrack.Models.RendezVous> ?? new List<HealthTrack.Models.RendezVous>();
+    var dossiersRecents = ViewBag.DossiersRecents as List<HealthTrack.Models.DossierPatient> ?? new List<HealthTrack.Models.DossierPatient>();
+    var medecin = ViewBag.Medecin as HealthTrack.Models.Medecin;
+    var user = ViewBag.User as HealthTrack.Models.User;
+}
+
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-5 fw-bold">
+                <i class="fas fa-user-md me-2 icon-primary" aria-hidden="true"></i>
+                Bienvenue, Dr. @user?.Prenom @user?.Nom
+            </h1>
+            <p class="text-muted">Gérez vos rendez-vous et votre profil</p>
+        </div>
+    </div>
+
+    <!-- Informations du profil -->
+    <div class="row mb-4" data-aos="fade-up">
+        <div class="col-md-4 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-user-circle me-2 icon-primary" aria-hidden="true"></i>
+                        Profil
+                    </h5>
+                    <hr>
+                    <p class="mb-2"><strong>Nom complet:</strong> Dr. @user?.Prenom @user?.Nom</p>
+                    <p class="mb-2"><strong>Email:</strong> @user?.Email</p>
+                    <p class="mb-2"><strong>Téléphone:</strong> @(user?.Num_Tel ?? "Non renseigné")</p>
+                    <p class="mb-2"><strong>Spécialité:</strong> @medecin?.Specialite</p>
+                    <p class="mb-2"><strong>CIN:</strong> @medecin?.CIN</p>
+                    @if (medecin != null && medecin.Latitude.HasValue && medecin.Longitude.HasValue)
+                    {
+                        <p class="mb-2">
+                            <strong>Localisation:</strong>
+                            <a href="https://www.google.com/maps?q=@medecin.Latitude.Value,@medecin.Longitude.Value" target="_blank" class="text-decoration-none">
+                                <i class="fas fa-map-marker-alt me-1"></i>Voir sur la carte
+                            </a>
+                        </p>
+                    }
+                    <p class="mb-0">
+                        <strong>Statut:</strong>
+                        @if (medecin?.Valide == true)
+                        {
+                            <span class="badge bg-success">Validé</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning">En attente de validation</span>
+                        }
+                    </p>
+                    <hr>
+                    <a asp-controller="Account" asp-action="Profile" class="btn btn-outline-primary btn-sm w-100 mb-2">
+                        <i class="fas fa-edit me-1"></i>Modifier mon profil
+                    </a>
+                    <a asp-action="Visites" class="btn btn-outline-success btn-sm w-100">
+                        <i class="fas fa-file-medical me-1"></i>Voir mes visites
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-calendar-check me-2 icon-secondary" aria-hidden="true"></i>
+                        Statistiques
+                    </h5>
+                    <hr>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="stat-card bg-gradient-primary-light">
+                                <div class="stat-card-icon">
+                                    <i class="fas fa-calendar-check icon-primary icon-lg"></i>
+                                </div>
+                                <div class="stat-card-value text-primary">@rendezVousAVenir.Count</div>
+                                <div class="stat-card-label">Rendez-vous à venir</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="stat-card bg-gradient-success-light">
+                                <div class="stat-card-icon">
+                                    <i class="fas fa-check-circle icon-success icon-lg"></i>
+                                </div>
+                                <div class="stat-card-value text-success">@rendezVousTermines.Count</div>
+                                <div class="stat-card-label">Rendez-vous terminés</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="stat-card bg-gradient-danger-light">
+                                <div class="stat-card-icon">
+                                    <i class="fas fa-times-circle icon-danger icon-lg"></i>
+                                </div>
+                                <div class="stat-card-value text-danger">@rendezVousAnnules.Count</div>
+                                <div class="stat-card-label">Rendez-vous annulés</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rendez-vous à venir -->
+    <div class="card border-0 shadow-sm mb-4" data-aos="fade-up">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">
+                <i class="fas fa-calendar-alt me-2"></i>
+                Rendez-vous à venir (@rendezVousAVenir.Count)
+            </h5>
+        </div>
+        <div class="card-body">
+            @if (rendezVousAVenir.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover data-table" id="rendezVousAVenirTable">
+                        <thead>
+                            <tr>
+                                <th>Date et heure</th>
+                                <th>Patient</th>
+                                <th>Email</th>
+                                <th>Téléphone</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var rdv in rendezVousAVenir)
+                            {
+                                <tr>
+                                    <td>@rdv.DateRendezVous.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td>@rdv.Patient?.User?.Prenom @rdv.Patient?.User?.Nom</td>
+                                    <td>@rdv.Patient?.User?.Email</td>
+                                    <td>@(rdv.Patient?.User?.Num_Tel ?? "Non renseigné")</td>
+                                    <td>
+                                        <span class="badge bg-@(rdv.Statut == "Confirmé" ? "success" : "warning")">@rdv.Statut</span>
+                                    </td>
+                                    <td>
+                                        <form asp-action="UpdateStatutRendezVous" method="post" style="display: inline;">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="rendezVousId" value="@rdv.RendezVousID">
+                                            @if (rdv.Statut == "En attente")
+                                            {
+                                                <input type="hidden" name="statut" value="Confirmé">
+                                                <button type="submit" class="btn btn-sm btn-success">
+                                                    <i class="fas fa-check me-1"></i>Confirmer
+                                                </button>
+                                            }
+                                            else if (rdv.Statut == "Confirmé")
+                                            {
+                                                <a asp-controller="Medecins" asp-action="CreerDossier" asp-route-rendezVousId="@rdv.RendezVousID" class="btn btn-sm btn-success">
+                                                    <i class="fas fa-file-medical me-1"></i>Créer dossier
+                                                </a>
+                                            }
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>Aucun rendez-vous à venir.
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Dossiers récents -->
+    @if (dossiersRecents.Any())
+    {
+        <div class="card border-0 shadow-sm mb-4" data-aos="fade-up">
+            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-file-medical me-2"></i>
+                    Dossiers récents (@dossiersRecents.Count)
+                </h5>
+                <a asp-action="Visites" class="btn btn-sm btn-light">
+                    <i class="fas fa-list me-1"></i>Voir tous les dossiers
+                </a>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover data-table" id="dossiersRecentsTable">
+                        <thead>
+                            <tr>
+                                <th>Date consultation</th>
+                                <th>Patient</th>
+                                <th>N° Dossier</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var dossier in dossiersRecents)
+                            {
+                                <tr>
+                                    <td>@dossier.DateConsultation.ToString("dd/MM/yyyy")</td>
+                                    <td>@dossier.Patient?.User?.Prenom @dossier.Patient?.User?.Nom</td>
+                                    <td>@(dossier.NumeroDossier ?? "N/A")</td>
+                                    <td>
+                                        <a asp-action="TelechargerPdf" asp-route-dossierId="@dossier.DossierID" class="btn btn-sm btn-primary">
+                                            <i class="fas fa-download me-1"></i>Télécharger PDF
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Historique des rendez-vous -->
+    <div class="card border-0 shadow-sm" data-aos="fade-up">
+        <div class="card-header bg-secondary text-white">
+            <h5 class="mb-0">
+                <i class="fas fa-history me-2"></i>
+                Historique des rendez-vous (@rendezVousPasses.Count)
+            </h5>
+        </div>
+        <div class="card-body">
+            @if (rendezVousPasses.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover data-table" id="rendezVousPassesTable">
+                        <thead>
+                            <tr>
+                                <th>Date et heure</th>
+                                <th>Patient</th>
+                                <th>Email</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var rdv in rendezVousPasses)
+                            {
+                                <tr>
+                                    <td>@rdv.DateRendezVous.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td>@rdv.Patient?.User?.Prenom @rdv.Patient?.User?.Nom</td>
+                                    <td>@rdv.Patient?.User?.Email</td>
+                                    <td>
+                                        <span class="badge bg-@(rdv.Statut == "Terminé" ? "success" : rdv.Statut == "Annulé" ? "danger" : "secondary")">@rdv.Statut</span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>Aucun rendez-vous passé.
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css">
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+    <script src="~/js/datatables-init.js" asp-append-version="true"></script>
+    
+    @if (TempData["DossierId"] != null && int.TryParse(TempData["DossierId"]?.ToString(), out int dossierId))
+    {
+        <script>
+            // Afficher un message avec un lien pour télécharger le PDF
+            setTimeout(function() {
+                var dossierId = @dossierId;
+                if (confirm('Dossier créé avec succès ! Voulez-vous télécharger le PDF maintenant ?')) {
+                    window.location.href = '@Url.Action("TelechargerPdf", "Medecins", new { dossierId = dossierId })';
+                }
+            }, 500);
+        </script>
+    }
+}
+

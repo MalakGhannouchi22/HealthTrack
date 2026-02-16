@@ -1,0 +1,220 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{D6A48A6C-8759-409C-9297-5554807545FE}|HealthTrack\\HealthTrack.csproj|c:\\users\\malak ghannouchi\\documents\\2eme sdia-e-a\\.net\\healthtrack-project\\healthtrack\\healthtrack\\controllers\\medecinscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D6A48A6C-8759-409C-9297-5554807545FE}|HealthTrack\\HealthTrack.csproj|solutionrelative:healthtrack\\controllers\\medecinscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D6A48A6C-8759-409C-9297-5554807545FE}|HealthTrack\\HealthTrack.csproj|c:\\users\\malak ghannouchi\\documents\\2eme sdia-e-a\\.net\\healthtrack-project\\healthtrack\\healthtrack\\services\\geocodingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D6A48A6C-8759-409C-9297-5554807545FE}|HealthTrack\\HealthTrack.csproj|solutionrelative:healthtrack\\services\\geocodingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D6A48A6C-8759-409C-9297-5554807545FE}|HealthTrack\\HealthTrack.csproj|c:\\users\\malak ghannouchi\\documents\\2eme sdia-e-a\\.net\\healthtrack-project\\healthtrack\\healthtrack\\views\\rendezvous\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D6A48A6C-8759-409C-9297-5554807545FE}|HealthTrack\\HealthTrack.csproj|solutionrelative:healthtrack\\views\\rendezvous\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D6A48A6C-8759-409C-9297-5554807545FE}|HealthTrack\\HealthTrack.csproj|c:\\users\\malak ghannouchi\\documents\\2eme sdia-e-a\\.net\\healthtrack-project\\healthtrack\\healthtrack\\models\\nominatimresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D6A48A6C-8759-409C-9297-5554807545FE}|HealthTrack\\HealthTrack.csproj|solutionrelative:healthtrack\\models\\nominatimresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D6A48A6C-8759-409C-9297-5554807545FE}|HealthTrack\\HealthTrack.csproj|c:\\users\\malak ghannouchi\\documents\\2eme sdia-e-a\\.net\\healthtrack-project\\healthtrack\\healthtrack\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D6A48A6C-8759-409C-9297-5554807545FE}|HealthTrack\\HealthTrack.csproj|solutionrelative:healthtrack\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D6A48A6C-8759-409C-9297-5554807545FE}|HealthTrack\\HealthTrack.csproj|c:\\users\\malak ghannouchi\\documents\\2eme sdia-e-a\\.net\\healthtrack-project\\healthtrack\\healthtrack\\models\\medecin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D6A48A6C-8759-409C-9297-5554807545FE}|HealthTrack\\HealthTrack.csproj|solutionrelative:healthtrack\\models\\medecin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D6A48A6C-8759-409C-9297-5554807545FE}|HealthTrack\\HealthTrack.csproj|c:\\users\\malak ghannouchi\\documents\\2eme sdia-e-a\\.net\\healthtrack-project\\healthtrack\\healthtrack\\controllers\\rendezvouscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D6A48A6C-8759-409C-9297-5554807545FE}|HealthTrack\\HealthTrack.csproj|solutionrelative:healthtrack\\controllers\\rendezvouscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D6A48A6C-8759-409C-9297-5554807545FE}|HealthTrack\\HealthTrack.csproj|c:\\users\\malak ghannouchi\\documents\\2eme sdia-e-a\\.net\\healthtrack-project\\healthtrack\\healthtrack\\views\\account\\signup.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D6A48A6C-8759-409C-9297-5554807545FE}|HealthTrack\\HealthTrack.csproj|solutionrelative:healthtrack\\views\\account\\signup.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D6A48A6C-8759-409C-9297-5554807545FE}|HealthTrack\\HealthTrack.csproj|c:\\users\\malak ghannouchi\\documents\\2eme sdia-e-a\\.net\\healthtrack-project\\healthtrack\\healthtrack\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D6A48A6C-8759-409C-9297-5554807545FE}|HealthTrack\\HealthTrack.csproj|solutionrelative:healthtrack\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D6A48A6C-8759-409C-9297-5554807545FE}|HealthTrack\\HealthTrack.csproj|c:\\users\\malak ghannouchi\\documents\\2eme sdia-e-a\\.net\\healthtrack-project\\healthtrack\\healthtrack\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D6A48A6C-8759-409C-9297-5554807545FE}|HealthTrack\\HealthTrack.csproj|solutionrelative:healthtrack\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D6A48A6C-8759-409C-9297-5554807545FE}|HealthTrack\\HealthTrack.csproj|c:\\users\\malak ghannouchi\\documents\\2eme sdia-e-a\\.net\\healthtrack-project\\healthtrack\\healthtrack\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{D6A48A6C-8759-409C-9297-5554807545FE}|HealthTrack\\HealthTrack.csproj|solutionrelative:healthtrack\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D6A48A6C-8759-409C-9297-5554807545FE}|HealthTrack\\HealthTrack.csproj|c:\\users\\malak ghannouchi\\documents\\2eme sdia-e-a\\.net\\healthtrack-project\\healthtrack\\healthtrack\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{D6A48A6C-8759-409C-9297-5554807545FE}|HealthTrack\\HealthTrack.csproj|solutionrelative:healthtrack\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "GeocodingService.cs",
+              "DocumentMoniker": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\HealthTrack\\Services\\GeocodingService.cs",
+              "RelativeDocumentMoniker": "HealthTrack\\Services\\GeocodingService.cs",
+              "ToolTip": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\HealthTrack\\Services\\GeocodingService.cs",
+              "RelativeToolTip": "HealthTrack\\Services\\GeocodingService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-09T11:50:43.766Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "SignUp.cshtml",
+              "DocumentMoniker": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\HealthTrack\\Views\\Account\\SignUp.cshtml",
+              "RelativeDocumentMoniker": "HealthTrack\\Views\\Account\\SignUp.cshtml",
+              "ToolTip": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\HealthTrack\\Views\\Account\\SignUp.cshtml",
+              "RelativeToolTip": "HealthTrack\\Views\\Account\\SignUp.cshtml",
+              "ViewState": "AgIAALoBAAAAAAAAAAAAAOABAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-09T11:37:21.075Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "NominatimResult.cs",
+              "DocumentMoniker": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\HealthTrack\\Models\\NominatimResult.cs",
+              "RelativeDocumentMoniker": "HealthTrack\\Models\\NominatimResult.cs",
+              "ToolTip": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\HealthTrack\\Models\\NominatimResult.cs",
+              "RelativeToolTip": "HealthTrack\\Models\\NominatimResult.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAxwAMAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-09T11:21:43.079Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\HealthTrack\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "HealthTrack\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\HealthTrack\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "HealthTrack\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAHgAAAAAAAAAAAAmwIcAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-08T21:50:22.596Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MedecinsController.cs",
+              "DocumentMoniker": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\HealthTrack\\Controllers\\MedecinsController.cs",
+              "RelativeDocumentMoniker": "HealthTrack\\Controllers\\MedecinsController.cs",
+              "ToolTip": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\HealthTrack\\Controllers\\MedecinsController.cs",
+              "RelativeToolTip": "HealthTrack\\Controllers\\MedecinsController.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAAABMAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-08T21:56:31.504Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Medecin.cs",
+              "DocumentMoniker": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\HealthTrack\\Models\\Medecin.cs",
+              "RelativeDocumentMoniker": "HealthTrack\\Models\\Medecin.cs",
+              "ToolTip": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\HealthTrack\\Models\\Medecin.cs",
+              "RelativeToolTip": "HealthTrack\\Models\\Medecin.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAkwBsAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-09T10:23:41.659Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "RendezVousController.cs",
+              "DocumentMoniker": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\HealthTrack\\Controllers\\RendezVousController.cs",
+              "RelativeDocumentMoniker": "HealthTrack\\Controllers\\RendezVousController.cs",
+              "ToolTip": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\HealthTrack\\Controllers\\RendezVousController.cs",
+              "RelativeToolTip": "HealthTrack\\Controllers\\RendezVousController.cs",
+              "ViewState": "AgIAAMcAAAAAAAAAAAAgwNEAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-08T21:10:05.008Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\HealthTrack\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "HealthTrack\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\HealthTrack\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "HealthTrack\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-08T21:55:20.88Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\HealthTrack\\Views\\RendezVous\\Create.cshtml",
+              "RelativeDocumentMoniker": "HealthTrack\\Views\\RendezVous\\Create.cshtml",
+              "ToolTip": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\HealthTrack\\Views\\RendezVous\\Create.cshtml",
+              "RelativeToolTip": "HealthTrack\\Views\\RendezVous\\Create.cshtml",
+              "ViewState": "AgIAAMQBAAAAAAAAAAAIwMcBAABNAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-08T21:15:21.179Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\HealthTrack\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "HealthTrack\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\HealthTrack\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "HealthTrack\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-08T21:08:36.495Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\HealthTrack\\appsettings.json",
+              "RelativeDocumentMoniker": "HealthTrack\\appsettings.json",
+              "ToolTip": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\HealthTrack\\appsettings.json",
+              "RelativeToolTip": "HealthTrack\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-08T20:04:32.995Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\HealthTrack\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "HealthTrack\\appsettings.Development.json",
+              "ToolTip": "C:\\Users\\Malak Ghannouchi\\Documents\\2eme SDIA-E-A\\.NET\\HealthTrack-Project\\HealthTrack\\HealthTrack\\appsettings.Development.json",
+              "RelativeToolTip": "HealthTrack\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-08T20:04:36.948Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

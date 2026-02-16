@@ -1,0 +1,168 @@
+@model List<HealthTrack.Models.User>
+
+@{
+    ViewData["Title"] = "Liste des Utilisateurs - HealthTrack";
+}
+
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="display-5 fw-bold">
+                        <i class="fas fa-users me-2" style="color: var(--primary-color);"></i>
+                        Liste des Utilisateurs
+                    </h1>
+                    <p class="text-muted">Tous les utilisateurs avec leurs mots de passe</p>
+                </div>
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Retour au tableau de bord
+                </a>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>@TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle me-2"></i>@TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card border-0 shadow-sm" data-aos="fade-up">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">
+                <i class="fas fa-list me-2"></i>
+                Total : @Model.Count utilisateur(s)
+            </h5>
+        </div>
+        <div class="card-body">
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover" id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Rôle</th>
+                                <th>Nom</th>
+                                <th>Prénom</th>
+                                <th>Email</th>
+                                <th>Téléphone</th>
+                                <th>Mot de passe</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var user in Model)
+                            {
+                                <tr>
+                                    <td>@user.UserID</td>
+                                    <td>
+                                        @if (user.Role == "Admin")
+                                        {
+                                            <span class="badge bg-danger">@user.Role</span>
+                                        }
+                                        else if (user.Role == "Medecin")
+                                        {
+                                            <span class="badge bg-primary">@user.Role</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-success">@user.Role</span>
+                                        }
+                                    </td>
+                                    <td>@user.Nom</td>
+                                    <td>@user.Prenom</td>
+                                    <td>@user.Email</td>
+                                    <td>@(user.Num_Tel ?? "N/A")</td>
+                                    <td>
+                                        <code class="text-primary">@user.MotDePasse</code>
+                                    </td>
+                                    <td>
+                                        @{
+                                            var currentUserId = Context.Session.GetString("UserId");
+                                            var isCurrentUser = currentUserId != null && int.TryParse(currentUserId, out int currentId) && currentId == user.UserID;
+                                        }
+                                        @if (!isCurrentUser)
+                                        {
+                                            <form asp-action="SupprimerUser" method="post" style="display: inline;" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer l\'utilisateur @user.Prenom @user.Nom et toutes ses données associées ? Cette action est irréversible.');">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="userId" value="@user.UserID">
+                                                <button type="submit" class="btn btn-sm btn-danger">
+                                                    <i class="fas fa-trash me-1"></i>Supprimer
+                                                </button>
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                <i class="fas fa-info-circle me-1"></i>Compte actuel
+                                            </span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>Aucun utilisateur trouvé.
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css">
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            if ($.fn.DataTable) {
+                $('#usersTable').DataTable({
+                    language: {
+                        processing: "Traitement en cours...",
+                        search: "Rechercher :",
+                        lengthMenu: "Afficher _MENU_ entrées",
+                        info: "Affichage de l'élément _START_ à _END_ sur _TOTAL_ éléments",
+                        infoEmpty: "Affichage de l'élément 0 à 0 sur 0 élément",
+                        infoFiltered: "(filtré de _MAX_ éléments au total)",
+                        infoPostFix: "",
+                        loadingRecords: "Chargement en cours...",
+                        zeroRecords: "Aucun élément à afficher",
+                        emptyTable: "Aucune donnée disponible dans le tableau",
+                        paginate: {
+                            first: "Premier",
+                            previous: "Précédent",
+                            next: "Suivant",
+                            last: "Dernier"
+                        },
+                        aria: {
+                            sortAscending: ": activer pour trier la colonne par ordre croissant",
+                            sortDescending: ": activer pour trier la colonne par ordre décroissant"
+                        }
+                    },
+                    pageLength: 25,
+                    order: [[0, 'asc']],
+                    columnDefs: [
+                        { orderable: false, targets: [7] } // Désactiver le tri sur la colonne "Actions"
+                    ]
+                });
+            }
+        });
+    </script>
+}
+

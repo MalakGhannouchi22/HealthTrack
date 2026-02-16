@@ -1,0 +1,258 @@
+@{
+    ViewData["Title"] = "Nouveau Dossier Patient - HealthTrack";
+    Layout = "_Layout";
+    var rendezVous = ViewBag.RendezVous as HealthTrack.Models.RendezVous;
+    var patient = ViewBag.Patient as HealthTrack.Models.Patient;
+}
+
+@section Styles {
+    <style>
+        .dossier-container {
+            background: var(--bg-primary);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            width: 100%;
+            padding: var(--spacing-2xl);
+            margin: var(--spacing-xl) auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+            padding-bottom: var(--spacing-xl);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .header-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-primary-700) 100%);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin: 0 auto var(--spacing-md);
+            color: var(--text-inverse);
+        }
+
+        .header h1 {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: var(--font-size-base);
+        }
+
+        .section-title {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-bold);
+            color: var(--text-primary);
+            margin: var(--spacing-xl) 0 var(--spacing-lg);
+            padding-left: var(--spacing-md);
+            border-left: 4px solid var(--color-primary-600);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        textarea.form-input {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        @@media (max-width: 768px) {
+            .dossier-container {
+                padding: var(--spacing-xl) var(--spacing-lg);
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: var(--font-size-2xl);
+            }
+        }
+    </style>
+}
+
+<div class="container-fluid py-5" style="background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-primary-700) 100%); min-height: calc(100vh - 76px);">
+    <div class="container" style="max-width: 900px;">
+        <div class="dossier-container">
+            <a asp-controller="Medecins" asp-action="Dashboard" class="btn btn-secondary btn-sm mb-3">
+                <i class="fas fa-arrow-left me-2"></i>Retour au tableau de bord
+            </a>
+
+            <div class="header">
+                <div class="header-icon">⚕️</div>
+                <h1>Nouveau Dossier Patient</h1>
+                <p>Remplissez les informations médicales du patient</p>
+            </div>
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="fas fa-exclamation-circle me-2"></i>@TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle me-2"></i>@TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <form id="patientForm" method="post" asp-action="CreerDossier">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="rendezVousId" value="@(rendezVous?.RendezVousID ?? 0)" />
+
+                <div class="section-title">Informations Générales</div>
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label class="form-label">Nom complet <span class="required">*</span></label>
+                        <input type="text" class="form-input" id="nom" name="nomComplet" required 
+                               value="@(patient?.User?.Prenom ?? "") @(patient?.User?.Nom ?? "")" placeholder="Nom et prénom">
+                    </div>
+                    <div class="form-field">
+                        <label class="form-label">Numéro de dossier</label>
+                        <input type="text" class="form-input" id="numeroDossier" name="numeroDossier" readonly placeholder="A001, A002, A003..." style="background-color: #f8f9fa; cursor: not-allowed;">
+                        <small class="text-muted mt-1">
+                            <i class="fas fa-info-circle me-1"></i>Le numéro de dossier sera généré automatiquement au format A001, A002, etc.
+                        </small>
+                    </div>
+                    <div class="form-field">
+                        <label class="form-label">Âge <span class="required">*</span></label>
+                        <input type="number" class="form-input" id="age" name="age" required min="0" placeholder="Âge en années">
+                    </div>
+                    <div class="form-field">
+                        <label class="form-label">Sexe <span class="required">*</span></label>
+                        <select class="form-input" id="sexe" name="sexe" required>
+                            <option value="">Sélectionner</option>
+                            <option value="Masculin">Masculin</option>
+                            <option value="Féminin">Féminin</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label class="form-label">Date de consultation <span class="required">*</span></label>
+                        <input type="date" class="form-input" id="dateConsultation" name="dateConsultation" required readonly>
+                    </div>
+                </div>
+
+                <div class="section-title">Mesures Physiques</div>
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label class="form-label">Taille (cm) <span class="required">*</span></label>
+                        <input type="number" class="form-input" id="taille" name="taille" required min="0" step="0.1" placeholder="Ex: 170">
+                    </div>
+                    <div class="form-field">
+                        <label class="form-label">Poids (kg) <span class="required">*</span></label>
+                        <input type="number" class="form-input" id="poids" name="poids" required min="0" step="0.1" placeholder="Ex: 70">
+                    </div>
+                    <div class="form-field">
+                        <label class="form-label">IMC (Calculé automatiquement)</label>
+                        <input type="text" class="form-input" id="imc" name="imc" readonly placeholder="Calculé auto">
+                    </div>
+                </div>
+
+                <div class="section-title">Signes Vitaux</div>
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label class="form-label">Tension artérielle (mmHg) <span class="required">*</span></label>
+                        <input type="text" class="form-input" id="tension" name="tensionArterielle" required placeholder="Ex: 120/80">
+                    </div>
+                    <div class="form-field">
+                        <label class="form-label">Fréquence cardiaque (bpm) <span class="required">*</span></label>
+                        <input type="number" class="form-input" id="frequenceCardiaque" name="frequenceCardiaque" required min="0" placeholder="Ex: 75">
+                    </div>
+                    <div class="form-field">
+                        <label class="form-label">Température (°C) <span class="required">*</span></label>
+                        <input type="number" class="form-input" id="temperature" name="temperature" required step="0.1" min="30" max="45" placeholder="Ex: 37.0">
+                    </div>
+                </div>
+
+                <div class="section-title">Analyses Biologiques</div>
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label class="form-label">HbA1c (%)</label>
+                        <input type="number" class="form-input" id="hba1c" name="hba1c" step="0.1" min="0" placeholder="Optionnel">
+                    </div>
+                    <div class="form-field">
+                        <label class="form-label">Cholestérol total (mg/dL)</label>
+                        <input type="number" class="form-input" id="cholesterol" name="cholesterol" min="0" placeholder="Optionnel">
+                    </div>
+                </div>
+
+                <div class="section-title">Informations Médicales</div>
+                <div class="form-field mb-3">
+                    <label class="form-label">Allergies <span class="required">*</span></label>
+                    <textarea class="form-input" id="allergies" name="allergies" required placeholder="Indiquez les allergies connues ou écrivez 'Aucune'"></textarea>
+                </div>
+
+                <div class="form-field mb-3">
+                    <label class="form-label">Diagnostic</label>
+                    <textarea class="form-input" id="diagnostic" name="diagnostic" placeholder="Diagnostic médical (optionnel)"></textarea>
+                </div>
+
+                <div class="form-field mb-3">
+                    <label class="form-label">Traitement prescrit</label>
+                    <textarea class="form-input" id="traitement" name="traitement" placeholder="Détails du traitement prescrit (optionnel)"></textarea>
+                </div>
+
+                <div class="form-field">
+                    <label class="form-label">Notes médicales</label>
+                    <textarea class="form-input" id="notes" name="notes" placeholder="Notes complémentaires (optionnel)"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg btn-block mt-4">
+                    <i class="fas fa-check me-2"></i>Enregistrer le dossier patient
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Définir la date de consultation à aujourd'hui
+        const aujourdhui = new Date().toISOString().split('T')[0];
+        document.getElementById('dateConsultation').value = aujourdhui;
+
+        // Calcul automatique de l'IMC
+        document.getElementById('taille').addEventListener('input', calculerIMC);
+        document.getElementById('poids').addEventListener('input', calculerIMC);
+
+        function calculerIMC() {
+            const taille = parseFloat(document.getElementById('taille').value);
+            const poids = parseFloat(document.getElementById('poids').value);
+            
+            if (taille > 0 && poids > 0) {
+                const tailleM = taille / 100;
+                const imc = (poids / (tailleM * tailleM)).toFixed(1);
+                document.getElementById('imc').value = imc;
+            } else {
+                document.getElementById('imc').value = '';
+            }
+        }
+    </script>
+}

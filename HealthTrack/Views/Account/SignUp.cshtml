@@ -1,0 +1,483 @@
+@{
+    ViewData["Title"] = "Inscription - HealthTrack";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-7">
+            <div class="card border-0 shadow-lg" data-aos="zoom-in">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-user-plus fa-3x mb-3" style="color: var(--primary-color);"></i>
+                        <h2 class="fw-bold">Inscription</h2>
+                        <p class="text-muted">Créez votre compte HealthTrack</p>
+                    </div>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-circle me-2"></i>@ViewBag.Error
+                        </div>
+                    }
+
+                    <form asp-action="SignUp" method="post" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-12">
+                                <label for="role" class="form-label">
+                                    <i class="fas fa-user-tag me-2"></i>Type de compte <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select" id="role" name="role" required>
+                                    <option value="">Sélectionnez un type de compte</option>
+                                    <option value="Patient">Patient</option>
+                                    <option value="Medecin">Médecin</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="nom" class="form-label">
+                                    <i class="fas fa-user me-2"></i>Nom <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="nom" name="nom" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="prenom" class="form-label">
+                                    <i class="fas fa-user me-2"></i>Prénom <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="prenom" name="prenom" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">
+                                <i class="fas fa-envelope me-2"></i>Email <span class="text-danger">*</span>
+                            </label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="numTel" class="form-label">
+                                <i class="fas fa-phone me-2"></i>Téléphone
+                            </label>
+                            <input type="tel" class="form-control" id="numTel" name="numTel">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="motDePasse" class="form-label">
+                                <i class="fas fa-lock me-2"></i>Mot de passe <span class="text-danger">*</span>
+                            </label>
+                            <input type="password" class="form-control" id="motDePasse" name="motDePasse" required minlength="6">
+                        </div>
+
+                        <!-- Champs spécifiques aux médecins -->
+                        <div id="medecinFields" style="display: none;">
+                            <hr class="my-4">
+                            <h5 class="mb-3"><i class="fas fa-user-md me-2"></i>Informations médicales</h5>
+                            
+                            <div class="mb-3">
+                                <label for="specialite" class="form-label">
+                                    <i class="fas fa-stethoscope me-2"></i>Spécialité <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select" id="specialite" name="specialite" required>
+                                    <option value="">Sélectionnez une spécialité</option>
+                                    
+                                    <optgroup label="Médecine générale">
+                                        <option value="Médecine générale">Médecine générale</option>
+                                    </optgroup>
+                                    
+                                    <optgroup label="Spécialités cliniques">
+                                        <option value="Cardiologie">Cardiologie</option>
+                                        <option value="Pneumologie">Pneumologie</option>
+                                        <option value="Gastro-entérologie">Gastro-entérologie</option>
+                                        <option value="Néphrologie">Néphrologie</option>
+                                        <option value="Endocrinologie / Diabétologie">Endocrinologie / Diabétologie</option>
+                                        <option value="Rhumatologie">Rhumatologie</option>
+                                        <option value="Neurologie">Neurologie</option>
+                                        <option value="Dermatologie">Dermatologie</option>
+                                        <option value="Infectiologie">Infectiologie</option>
+                                        <option value="Allergologie">Allergologie</option>
+                                        <option value="Hématologie">Hématologie</option>
+                                        <option value="Oncologie médicale">Oncologie médicale</option>
+                                        <option value="Médecine interne">Médecine interne</option>
+                                        <option value="Gériatrie">Gériatrie</option>
+                                        <option value="Pédiatrie">Pédiatrie</option>
+                                        <option value="Médecine physique et de réadaptation">Médecine physique et de réadaptation</option>
+                                    </optgroup>
+                                    
+                                    <optgroup label="Spécialités chirurgicales">
+                                        <option value="Chirurgie générale">Chirurgie générale</option>
+                                        <option value="Chirurgie cardiovasculaire">Chirurgie cardiovasculaire</option>
+                                        <option value="Chirurgie thoracique">Chirurgie thoracique</option>
+                                        <option value="Chirurgie digestive">Chirurgie digestive</option>
+                                        <option value="Chirurgie orthopédique et traumatologie">Chirurgie orthopédique et traumatologie</option>
+                                        <option value="Neurochirurgie">Neurochirurgie</option>
+                                        <option value="Chirurgie plastique et reconstructrice">Chirurgie plastique et reconstructrice</option>
+                                        <option value="Chirurgie urologique">Chirurgie urologique</option>
+                                        <option value="Chirurgie ORL">Chirurgie ORL</option>
+                                        <option value="Chirurgie maxillo-faciale">Chirurgie maxillo-faciale</option>
+                                        <option value="Chirurgie pédiatrique">Chirurgie pédiatrique</option>
+                                        <option value="Gynécologie-obstétrique">Gynécologie-obstétrique</option>
+                                    </optgroup>
+                                    
+                                    <optgroup label="Spécialités médico-techniques">
+                                        <option value="Radiologie / Imagerie médicale">Radiologie / Imagerie médicale</option>
+                                        <option value="Médecine nucléaire">Médecine nucléaire</option>
+                                        <option value="Anatomopathologie">Anatomopathologie</option>
+                                        <option value="Anesthésie-réanimation">Anesthésie-réanimation</option>
+                                        <option value="Réanimation médicale">Réanimation médicale</option>
+                                        <option value="Biologie médicale">Biologie médicale</option>
+                                    </optgroup>
+                                    
+                                    <optgroup label="Spécialités psychiatriques">
+                                        <option value="Psychiatrie">Psychiatrie</option>
+                                        <option value="Psychiatrie de l'enfant et de l'adolescent">Psychiatrie de l'enfant et de l'adolescent</option>
+                                        <option value="Addictologie">Addictologie</option>
+                                    </optgroup>
+                                    
+                                    <optgroup label="Spécialités d'urgence & santé publique">
+                                        <option value="Médecine d'urgence">Médecine d'urgence</option>
+                                        <option value="Médecine du travail">Médecine du travail</option>
+                                        <option value="Médecine légale">Médecine légale</option>
+                                        <option value="Santé publique">Santé publique</option>
+                                        <option value="Médecine préventive">Médecine préventive</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="cin" class="form-label">
+                                    <i class="fas fa-id-card me-2"></i>CIN <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="cin" name="cin" placeholder="Numéro de CIN">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="attestation" class="form-label">
+                                    <i class="fas fa-file-upload me-2"></i>Attestation professionnelle
+                                </label>
+                                <input type="file" class="form-control" id="attestation" name="attestation" accept=".pdf,.jpg,.jpeg,.png">
+                                <small class="text-muted">Formats acceptés: PDF, JPG, PNG (max 5MB)</small>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    <i class="fas fa-map-marker-alt me-2"></i>Localisation <span class="text-danger">*</span>
+                                </label>
+                                <p class="text-muted small mb-2">Recherchez une ville tunisienne ou cliquez sur la carte pour enregistrer vos coordonnées</p>
+                                
+                                <!-- Barre de recherche -->
+                                <div class="mb-2 position-relative">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="searchAddress" placeholder="Rechercher une ville tunisienne (ex: Tunis, Sfax, Sousse...)" autocomplete="off">
+                                        <button class="btn btn-outline-primary" type="button" id="searchButton">
+                                            <i class="fas fa-search me-1"></i>Rechercher
+                                        </button>
+                                    </div>
+                                    <!-- Liste de suggestions de villes tunisiennes -->
+                                    <div id="citySuggestions" class="list-group position-absolute w-100" style="display: none; z-index: 1000; max-height: 200px; overflow-y: auto; margin-top: 2px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                                        <!-- Les suggestions seront ajoutées dynamiquement -->
+                                    </div>
+                                </div>
+                                
+                                <!-- Contrôle du type de carte -->
+                                <div class="btn-group mb-2" role="group">
+                                    <input type="radio" class="btn-check" name="mapType" id="satellite" value="satellite" checked>
+                                    <label class="btn btn-outline-secondary btn-sm" for="satellite">
+                                        <i class="fas fa-satellite me-1"></i>Satellite
+                                    </label>
+                                    
+                                    <input type="radio" class="btn-check" name="mapType" id="street" value="street">
+                                    <label class="btn btn-outline-secondary btn-sm" for="street">
+                                        <i class="fas fa-map me-1"></i>Rue
+                                    </label>
+                                </div>
+                                
+                                <div id="map" style="height: 400px; width: 100%; border-radius: 0.375rem; border: 1px solid #dee2e6;"></div>
+                                <input type="hidden" id="latitude" name="latitude" required>
+                                <input type="hidden" id="longitude" name="longitude" required>
+                                <div class="mt-2">
+                                    <small class="text-muted">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        Coordonnées sélectionnées: <span id="coordinatesDisplay">Non sélectionnées</span>
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 btn-lg mb-3">
+                            <i class="fas fa-user-plus me-2"></i>S'inscrire
+                        </button>
+                    </form>
+
+                    <hr class="my-4">
+                    <p class="text-center text-muted">
+                        Vous avez déjà un compte ? 
+                        <a asp-action="Login" class="text-decoration-none fw-bold">Connectez-vous</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            var map = null;
+            var marker = null;
+
+            $('#role').change(function() {
+                if ($(this).val() === 'Medecin') {
+                    $('#medecinFields').slideDown();
+                    $('#specialite').attr('required', true);
+                    $('#cin').attr('required', true);
+                    $('#latitude').attr('required', true);
+                    $('#longitude').attr('required', true);
+                    
+                    // Initialiser la carte si elle n'existe pas encore
+                    if (!map) {
+                        initializeMap();
+                    }
+                } else {
+                    $('#medecinFields').slideUp();
+                    $('#specialite').removeAttr('required');
+                    $('#cin').removeAttr('required');
+                    $('#latitude').removeAttr('required');
+                    $('#longitude').removeAttr('required');
+                }
+            });
+
+            var currentTileLayer = null;
+
+            function initializeMap() {
+                // Initialiser la carte centrée sur la Tunisie (coordonnées par défaut)
+                map = L.map('map').setView([33.8869, 9.5375], 6);
+
+                // Ajouter la couche satellite par défaut (Esri World Imagery)
+                currentTileLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                    attribution: '© Esri, Maxar, GeoEye, Earthstar Geographics, CNES/Airbus DS, USDA, USGS, AeroGRID, IGN, IGP, and the GIS User Community',
+                    maxZoom: 19
+                }).addTo(map);
+
+                // Gérer le clic sur la carte
+                map.on('click', function(e) {
+                    var lat = e.latlng.lat;
+                    var lng = e.latlng.lng;
+
+                    // Mettre à jour les champs cachés
+                    $('#latitude').val(lat);
+                    $('#longitude').val(lng);
+
+                    // Mettre à jour l'affichage
+                    $('#coordinatesDisplay').text(lat.toFixed(6) + ', ' + lng.toFixed(6));
+
+                    // Supprimer le marqueur existant s'il y en a un
+                    if (marker) {
+                        map.removeLayer(marker);
+                    }
+
+                    // Ajouter un nouveau marqueur
+                    marker = L.marker([lat, lng]).addTo(map)
+                        .bindPopup('Votre localisation<br>Lat: ' + lat.toFixed(6) + '<br>Lng: ' + lng.toFixed(6))
+                        .openPopup();
+                });
+
+                // Essayer de géolocaliser l'utilisateur
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(function(position) {
+                        var lat = position.coords.latitude;
+                        var lng = position.coords.longitude;
+
+                        map.setView([lat, lng], 13);
+
+                        // Mettre à jour les champs
+                        $('#latitude').val(lat);
+                        $('#longitude').val(lng);
+                        $('#coordinatesDisplay').text(lat.toFixed(6) + ', ' + lng.toFixed(6));
+
+                        // Ajouter un marqueur à la position actuelle
+                        marker = L.marker([lat, lng]).addTo(map)
+                            .bindPopup('Votre position actuelle<br>Lat: ' + lat.toFixed(6) + '<br>Lng: ' + lng.toFixed(6))
+                            .openPopup();
+                    }, function(error) {
+                        console.log('Erreur de géolocalisation:', error);
+                    });
+                }
+
+                // Gérer le changement de type de carte
+                $('input[name="mapType"]').change(function() {
+                    var mapType = $(this).val();
+                    
+                    // Supprimer l'ancienne couche
+                    if (currentTileLayer) {
+                        map.removeLayer(currentTileLayer);
+                    }
+                    
+                    // Ajouter la nouvelle couche selon le type sélectionné
+                    if (mapType === 'satellite') {
+                        currentTileLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                            attribution: '© Esri, Maxar, GeoEye, Earthstar Geographics, CNES/Airbus DS, USDA, USGS, AeroGRID, IGN, IGP, and the GIS User Community',
+                            maxZoom: 19
+                        }).addTo(map);
+                    } else {
+                        currentTileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '© OpenStreetMap contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+                    }
+                });
+
+                // Liste des principales villes tunisiennes
+                var tunisianCities = [
+                    'Tunis', 'Sfax', 'Sousse', 'Kairouan', 'Bizerte', 'Gabès', 'Ariana', 'Gafsa',
+                    'Monastir', 'Ben Arous', 'Kasserine', 'Médenine', 'Nabeul', 'Jendouba', 'Béja',
+                    'Kélibia', 'Zarzis', 'Mahdia', 'Tozeur', 'Tataouine', 'Kebili', 'Siliana',
+                    'Le Kef', 'Zaghouan', 'Manouba', 'Sidi Bouzid', 'Thala', 'Mateur', 'Djerba',
+                    'Hammamet', 'Skanes', 'Yasmine Hammamet', 'Port El Kantaoui', 'Tabarka',
+                    'Douz', 'Nefta', 'El Jem', 'Kerkennah', 'Korbous', 'Ain Draham'
+                ];
+
+                // Fonction pour afficher les suggestions
+                function showSuggestions(query) {
+                    var suggestionsDiv = $('#citySuggestions');
+                    suggestionsDiv.empty();
+                    
+                    if (!query || query.trim() === '') {
+                        suggestionsDiv.hide();
+                        return;
+                    }
+                    
+                    var queryLower = query.toLowerCase();
+                    var matches = tunisianCities.filter(function(city) {
+                        return city.toLowerCase().includes(queryLower);
+                    }).slice(0, 8); // Limiter à 8 suggestions
+                    
+                    if (matches.length > 0) {
+                        matches.forEach(function(city) {
+                            var item = $('<a href="#" class="list-group-item list-group-item-action">' + city + '</a>');
+                            item.on('click', function(e) {
+                                e.preventDefault();
+                                $('#searchAddress').val(city);
+                                suggestionsDiv.hide();
+                                searchAddress();
+                            });
+                            suggestionsDiv.append(item);
+                        });
+                        suggestionsDiv.show();
+                    } else {
+                        suggestionsDiv.hide();
+                    }
+                }
+
+                // Fonction de recherche d'adresse
+                $('#searchButton').on('click', function() {
+                    $('#citySuggestions').hide();
+                    searchAddress();
+                });
+
+                $('#searchAddress').on('keypress', function(e) {
+                    if (e.which === 13) {
+                        e.preventDefault();
+                        $('#citySuggestions').hide();
+                        searchAddress();
+                    }
+                });
+
+                // Afficher les suggestions lors de la saisie
+                $('#searchAddress').on('input', function() {
+                    var query = $(this).val();
+                    showSuggestions(query);
+                });
+
+                // Masquer les suggestions quand on clique ailleurs
+                $(document).on('click', function(e) {
+                    if (!$(e.target).closest('#searchAddress, #citySuggestions').length) {
+                        $('#citySuggestions').hide();
+                    }
+                });
+
+                function searchAddress() {
+                    var address = $('#searchAddress').val();
+                    if (!address || address.trim() === '') {
+                        alert('Veuillez entrer une adresse à rechercher.');
+                        return;
+                    }
+
+                    // Utiliser Nominatim (OpenStreetMap) pour le géocodage, limité à la Tunisie
+                    // Bounding box de la Tunisie: [30.2, 7.5, 37.3, 11.6] (min lat, min lon, max lat, max lon)
+                    var url = 'https://nominatim.openstreetmap.org/search?format=json&q=' + encodeURIComponent(address) + 
+                              '&countrycodes=tn&limit=5&bounded=1&viewbox=7.5,37.3,11.6,30.2';
+                    
+                    $.ajax({
+                        url: url,
+                        method: 'GET',
+                        dataType: 'json',
+                        headers: {
+                            'User-Agent': 'HealthTrack Application'
+                        },
+                        success: function(data) {
+                            if (data && data.length > 0) {
+                                // Si plusieurs résultats, prendre le premier (le plus pertinent)
+                                var result = data[0];
+                                var lat = parseFloat(result.lat);
+                                var lng = parseFloat(result.lon);
+                                
+                                // Vérifier que le résultat est bien en Tunisie
+                                if (lat < 30.2 || lat > 37.3 || lng < 7.5 || lng > 11.6) {
+                                    alert('Veuillez rechercher une adresse en Tunisie.');
+                                    return;
+                                }
+                                
+                                // Centrer la carte sur le résultat
+                                map.setView([lat, lng], 15);
+                                
+                                // Mettre à jour les champs
+                                $('#latitude').val(lat);
+                                $('#longitude').val(lng);
+                                $('#coordinatesDisplay').text(lat.toFixed(6) + ', ' + lng.toFixed(6));
+                                
+                                // Supprimer l'ancien marqueur
+                                if (marker) {
+                                    map.removeLayer(marker);
+                                }
+                                
+                                // Ajouter un nouveau marqueur
+                                marker = L.marker([lat, lng]).addTo(map)
+                                    .bindPopup('<strong>' + result.display_name + '</strong><br>Lat: ' + lat.toFixed(6) + '<br>Lng: ' + lng.toFixed(6))
+                                    .openPopup();
+                            } else {
+                                alert('Adresse non trouvée en Tunisie. Veuillez essayer avec une autre adresse tunisienne.');
+                            }
+                        },
+                        error: function() {
+                            alert('Erreur lors de la recherche. Veuillez réessayer.');
+                        }
+                    });
+                }
+            }
+
+            // Validation du formulaire
+            $('form').on('submit', function(e) {
+                if ($('#role').val() === 'Medecin') {
+                    var lat = $('#latitude').val();
+                    var lng = $('#longitude').val();
+                    
+                    if (!lat || !lng) {
+                        e.preventDefault();
+                        alert('Veuillez sélectionner votre localisation sur la carte en cliquant dessus.');
+                        return false;
+                    }
+                }
+            });
+        });
+    </script>
+}
+

@@ -1,0 +1,68 @@
+/* ============================================
+   HEALTHTRACK - STYLES GLOBAUX
+   ============================================ */
+
+html {
+  font-size: 14px;
+  position: relative;
+  min-height: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  margin-bottom: 60px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-family-base);
+  transition: background-color var(--transition-slow), color var(--transition-slow);
+}
+
+/* Focus states améliorés */
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem var(--bg-primary), 0 0 0 0.25rem var(--border-color-focus);
+}
+
+/* Tables */
+.table {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.table thead {
+  background-color: var(--bg-secondary);
+}
+
+.table-hover tbody tr:hover {
+  background-color: var(--bg-secondary);
+}
+
+/* Hero section */
+.hero-section {
+  border-radius: 0 0 var(--radius-2xl) var(--radius-2xl);
+  margin-bottom: var(--spacing-2xl);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-section {
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+    padding: var(--spacing-2xl) 0 !important;
+  }
+  
+  .display-5 {
+    font-size: var(--font-size-3xl);
+  }
+  
+  .display-4 {
+    font-size: var(--font-size-4xl);
+  }
+}

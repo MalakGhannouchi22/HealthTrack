@@ -1,0 +1,500 @@
+@model HealthTrack.Models.User
+
+@{
+    ViewData["Title"] = "Mon Profil - HealthTrack";
+}
+
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-5 fw-bold">
+                <i class="fas fa-user-circle me-2" style="color: var(--primary-color);"></i>
+                Mon Profil
+            </h1>
+            <p class="text-muted">Gérez vos informations personnelles</p>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>@TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle me-2"></i>@TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row">
+        <!-- Informations du profil -->
+        <div class="col-md-8 mb-4">
+            <div class="card border-0 shadow-sm" data-aos="fade-up">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Informations personnelles
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="UpdateProfile" method="post" style="position: relative; z-index: 0;">
+                        @Html.AntiForgeryToken()
+                        
+                        <div class="row mb-3" style="position: relative; z-index: 100;">
+                            <div class="col-md-6">
+                                <label for="prenom" class="form-label">
+                                    <i class="fas fa-user me-2"></i>Prénom *
+                                </label>
+                                <input type="text" class="form-control" id="prenom" name="prenom" value="@Model.Prenom" required style="position: relative; z-index: 100; pointer-events: auto !important;">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="nom" class="form-label">
+                                    <i class="fas fa-user me-2"></i>Nom *
+                                </label>
+                                <input type="text" class="form-control" id="nom" name="nom" value="@Model.Nom" required style="position: relative; z-index: 100; pointer-events: auto !important;">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">
+                                <i class="fas fa-envelope me-2"></i>Email *
+                            </label>
+                            <input type="email" class="form-control" id="email" name="email" value="@Model.Email" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="numTel" class="form-label">
+                                <i class="fas fa-phone me-2"></i>Téléphone
+                            </label>
+                            <input type="tel" class="form-control" id="numTel" name="numTel" value="@Model.Num_Tel" placeholder="Ex: +33 6 12 34 56 78">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="motDePasse" class="form-label">
+                                <i class="fas fa-lock me-2"></i>Nouveau mot de passe (laisser vide pour ne pas changer)
+                            </label>
+                            <input type="password" class="form-control" id="motDePasse" name="motDePasse" placeholder="Entrez un nouveau mot de passe">
+                            <small class="form-text text-muted">Laissez ce champ vide si vous ne souhaitez pas changer votre mot de passe.</small>
+                        </div>
+
+                        @if (Model.Role == "Medecin" && Model.Medecin != null)
+                        {
+                            <hr class="my-4">
+                            <h6 class="mb-3">
+                                <i class="fas fa-map-marker-alt me-2"></i>Modifier votre localisation
+                            </h6>
+                            
+                            <!-- Barre de recherche -->
+                            <div class="mb-2 position-relative">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="searchAddress" placeholder="Rechercher une ville tunisienne (ex: Tunis, Sfax, Sousse...)" autocomplete="off">
+                                    <button class="btn btn-outline-primary" type="button" id="searchButton">
+                                        <i class="fas fa-search me-1"></i>Rechercher
+                                    </button>
+                                </div>
+                                <!-- Liste de suggestions de villes tunisiennes -->
+                                <div id="citySuggestions" class="list-group position-absolute w-100" style="display: none; z-index: 1000; max-height: 200px; overflow-y: auto; margin-top: 2px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                                    <!-- Les suggestions seront ajoutées dynamiquement -->
+                                </div>
+                            </div>
+                            
+                            <!-- Contrôle du type de carte -->
+                            <div class="btn-group mb-2" role="group">
+                                <input type="radio" class="btn-check" name="mapType" id="satellite" value="satellite" checked>
+                                <label class="btn btn-outline-secondary btn-sm" for="satellite">
+                                    <i class="fas fa-satellite me-1"></i>Satellite
+                                </label>
+                                
+                                <input type="radio" class="btn-check" name="mapType" id="street" value="street">
+                                <label class="btn btn-outline-secondary btn-sm" for="street">
+                                    <i class="fas fa-map me-1"></i>Rue
+                                </label>
+                            </div>
+                            
+                            <div id="map" style="height: 400px; width: 100%; border-radius: 0.375rem; border: 1px solid #dee2e6; margin-bottom: 10px; position: relative; z-index: 1; pointer-events: auto;"></div>
+                            <input type="hidden" id="latitude" name="latitude" value="@(Model.Medecin.Latitude?.ToString() ?? "")">
+                            <input type="hidden" id="longitude" name="longitude" value="@(Model.Medecin.Longitude?.ToString() ?? "")">
+                            <div class="mb-3">
+                                <small class="text-muted">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Coordonnées actuelles: <span id="coordinatesDisplay">@(Model.Medecin.Latitude.HasValue && Model.Medecin.Longitude.HasValue ? $"{Model.Medecin.Latitude.Value:F6}, {Model.Medecin.Longitude.Value:F6}" : "Non définies")</span>
+                                </small>
+                            </div>
+                        }
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Retour
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Enregistrer les modifications
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions rapides -->
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm mt-3" data-aos="fade-up">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-bolt me-2"></i>
+                        Actions rapides
+                    </h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.Role == "Patient")
+                    {
+                        <a asp-controller="Patients" asp-action="Dashboard" class="btn btn-outline-primary w-100 mb-2">
+                            <i class="fas fa-calendar-alt me-2"></i>Mes rendez-vous
+                        </a>
+                        <a asp-controller="RendezVous" asp-action="Create" class="btn btn-outline-success w-100 mb-2">
+                            <i class="fas fa-calendar-plus me-2"></i>Prendre un rendez-vous
+                        </a>
+                    }
+                    else if (Model.Role == "Medecin")
+                    {
+                        <a asp-controller="Medecins" asp-action="Dashboard" class="btn btn-outline-primary w-100 mb-2">
+                            <i class="fas fa-tachometer-alt me-2"></i>Tableau de bord
+                        </a>
+                    }
+                    else if (Model.Role == "Admin")
+                    {
+                        <a asp-controller="Admin" asp-action="Index" class="btn btn-outline-primary w-100 mb-2">
+                            <i class="fas fa-shield-alt me-2"></i>Administration
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <style>
+        /* S'assurer que les champs de formulaire sont toujours cliquables */
+        #prenom, #nom, #email, #numTel, #motDePasse {
+            pointer-events: auto !important;
+            position: relative !important;
+            z-index: 1000 !important;
+        }
+        
+        /* S'assurer que les labels sont cliquables */
+        label[for="prenom"], label[for="nom"], label[for="email"], label[for="numTel"], label[for="motDePasse"] {
+            pointer-events: auto !important;
+            position: relative !important;
+            z-index: 1000 !important;
+        }
+        
+        /* S'assurer que la carte n'interfère pas avec les champs */
+        #map {
+            pointer-events: auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* S'assurer que les overlays Leaflet ne bloquent pas les champs */
+        .leaflet-container {
+            pointer-events: auto;
+        }
+        
+        /* Les champs de formulaire doivent être au-dessus de tout */
+        .form-control {
+            pointer-events: auto !important;
+        }
+        
+        /* S'assurer que les divs de formulaire ne bloquent pas */
+        .row.mb-3 {
+            pointer-events: auto !important;
+        }
+    </style>
+    
+    <script>
+        $(document).ready(function() {
+            // Validation du formulaire
+            $('form').on('submit', function(e) {
+                var motDePasse = $('#motDePasse').val();
+                if (motDePasse && motDePasse.length < 6) {
+                    e.preventDefault();
+                    alert('Le mot de passe doit contenir au moins 6 caractères.');
+                    return false;
+                }
+            });
+
+            @if (Model.Role == "Medecin" && Model.Medecin != null)
+            {
+                <text>
+                var map = null;
+                var marker = null;
+                var currentTileLayer = null;
+                var mapInitialized = false;
+
+                // Coordonnées initiales
+                var initialLat = @(Model.Medecin.Latitude.HasValue ? Model.Medecin.Latitude.Value.ToString("F6") : "33.8869");
+                var initialLng = @(Model.Medecin.Longitude.HasValue ? Model.Medecin.Longitude.Value.ToString("F6") : "9.5375");
+                var hasInitialCoords = @(Model.Medecin.Latitude.HasValue && Model.Medecin.Longitude.HasValue ? "true" : "false");
+
+                // Initialiser la carte - attendre que Leaflet soit chargé
+                function initializeMap() {
+                    if (mapInitialized || typeof L === 'undefined') {
+                        if (typeof L === 'undefined') {
+                            console.error('Leaflet n\'est pas chargé. Réessayez dans quelques instants.');
+                            setTimeout(initializeMap, 500);
+                        }
+                        return;
+                    }
+
+                    // Vérifier que l'élément map existe
+                    if (!$('#map').length) {
+                        console.error('L\'élément #map n\'existe pas.');
+                        return;
+                    }
+
+                    try {
+                        // Centrer sur les coordonnées existantes ou sur la Tunisie par défaut
+                        var centerLat = hasInitialCoords ? initialLat : 33.8869;
+                        var centerLng = hasInitialCoords ? initialLng : 9.5375;
+                        var zoom = hasInitialCoords ? 13 : 6;
+
+                        // Détruire la carte si elle existe déjà
+                        if (map) {
+                            map.remove();
+                        }
+
+                        map = L.map('map', {
+                            zoomControl: true,
+                            attributionControl: true,
+                            // S'assurer que la carte ne bloque pas les autres éléments
+                            preferCanvas: false
+                        }).setView([centerLat, centerLng], zoom);
+
+                        // S'assurer que les overlays Leaflet ne bloquent pas les champs
+                        map.getContainer().style.pointerEvents = 'auto';
+                        
+                        // Forcer le recalcul de la taille de la carte
+                        setTimeout(function() {
+                            if (map) {
+                                map.invalidateSize();
+                                // S'assurer que la carte ne bloque pas les champs
+                                var mapContainer = map.getContainer();
+                                if (mapContainer) {
+                                    mapContainer.style.pointerEvents = 'auto';
+                                }
+                            }
+                        }, 100);
+
+                        // Ajouter la couche satellite par défaut
+                        currentTileLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                            attribution: '© Esri, Maxar, GeoEye, Earthstar Geographics, CNES/Airbus DS, USDA, USGS, AeroGRID, IGN, IGP, and the GIS User Community',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        // Ajouter un marqueur si des coordonnées existent
+                        if (hasInitialCoords) {
+                            marker = L.marker([initialLat, initialLng]).addTo(map)
+                                .bindPopup('Votre localisation actuelle<br>Lat: ' + initialLat + '<br>Lng: ' + initialLng)
+                                .openPopup();
+                        }
+
+                        // Gérer le clic sur la carte
+                        map.on('click', function(e) {
+                        var lat = e.latlng.lat;
+                        var lng = e.latlng.lng;
+
+                        // Mettre à jour les champs cachés
+                        $('#latitude').val(lat);
+                        $('#longitude').val(lng);
+
+                        // Mettre à jour l'affichage
+                        $('#coordinatesDisplay').text(lat.toFixed(6) + ', ' + lng.toFixed(6));
+
+                        // Supprimer le marqueur existant
+                        if (marker) {
+                            map.removeLayer(marker);
+                        }
+
+                        // Ajouter un nouveau marqueur
+                            marker = L.marker([lat, lng]).addTo(map)
+                                .bindPopup('Nouvelle localisation<br>Lat: ' + lat.toFixed(6) + '<br>Lng: ' + lng.toFixed(6))
+                                .openPopup();
+                        });
+
+                        // Gérer le changement de type de carte
+                        $('input[name="mapType"]').change(function() {
+                        var mapType = $(this).val();
+                        
+                        if (currentTileLayer) {
+                            map.removeLayer(currentTileLayer);
+                        }
+                        
+                            if (mapType === 'satellite') {
+                                currentTileLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                                    attribution: '© Esri, Maxar, GeoEye, Earthstar Geographics, CNES/Airbus DS, USDA, USGS, AeroGRID, IGN, IGP, and the GIS User Community',
+                                    maxZoom: 19
+                                }).addTo(map);
+                            } else {
+                                currentTileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                                    attribution: '© OpenStreetMap contributors',
+                                    maxZoom: 19
+                                }).addTo(map);
+                            }
+                        });
+
+                        // Liste des principales villes tunisiennes
+                        var tunisianCities = [
+                        'Tunis', 'Sfax', 'Sousse', 'Kairouan', 'Bizerte', 'Gabès', 'Ariana', 'Gafsa',
+                        'Monastir', 'Ben Arous', 'Kasserine', 'Médenine', 'Nabeul', 'Jendouba', 'Béja',
+                        'Kélibia', 'Zarzis', 'Mahdia', 'Tozeur', 'Tataouine', 'Kebili', 'Siliana',
+                        'Le Kef', 'Zaghouan', 'Manouba', 'Sidi Bouzid', 'Thala', 'Mateur', 'Djerba',
+                        'Hammamet', 'Skanes', 'Yasmine Hammamet', 'Port El Kantaoui', 'Tabarka',
+                        'Douz', 'Nefta', 'El Jem', 'Kerkennah', 'Korbous', 'Ain Draham'
+                    ];
+
+                        // Fonction pour afficher les suggestions
+                        function showSuggestions(query) {
+                        var suggestionsDiv = $('#citySuggestions');
+                        suggestionsDiv.empty();
+                        
+                        if (!query || query.trim() === '') {
+                            suggestionsDiv.hide();
+                            return;
+                        }
+                        
+                        var queryLower = query.toLowerCase();
+                        var matches = tunisianCities.filter(function(city) {
+                            return city.toLowerCase().includes(queryLower);
+                        }).slice(0, 8);
+                        
+                        if (matches.length > 0) {
+                            matches.forEach(function(city) {
+                                var item = $('<a href="#" class="list-group-item list-group-item-action">' + city + '</a>');
+                                item.on('click', function(e) {
+                                    e.preventDefault();
+                                    $('#searchAddress').val(city);
+                                    suggestionsDiv.hide();
+                                    searchAddress();
+                                });
+                                suggestionsDiv.append(item);
+                            });
+                            suggestionsDiv.show();
+                        } else {
+                            suggestionsDiv.hide();
+                        }
+                    }
+
+                        // Fonction de recherche d'adresse
+                        function searchAddress() {
+                        var address = $('#searchAddress').val();
+                        if (!address || address.trim() === '') {
+                            alert('Veuillez entrer une adresse à rechercher.');
+                            return;
+                        }
+
+                        var url = 'https://nominatim.openstreetmap.org/search?format=json&q=' + encodeURIComponent(address) + 
+                                  '&countrycodes=tn&limit=5&bounded=1&viewbox=7.5,37.3,11.6,30.2';
+                        
+                        $.ajax({
+                            url: url,
+                            method: 'GET',
+                            dataType: 'json',
+                            headers: {
+                                'User-Agent': 'HealthTrack Application'
+                            },
+                            success: function(data) {
+                                if (data && data.length > 0) {
+                                    var result = data[0];
+                                    var lat = parseFloat(result.lat);
+                                    var lng = parseFloat(result.lon);
+                                    
+                                    if (lat < 30.2 || lat > 37.3 || lng < 7.5 || lng > 11.6) {
+                                        alert('Veuillez rechercher une adresse en Tunisie.');
+                                        return;
+                                    }
+                                    
+                                    if (map) {
+                                        map.setView([lat, lng], 15);
+                                        
+                                        $('#latitude').val(lat);
+                                        $('#longitude').val(lng);
+                                        $('#coordinatesDisplay').text(lat.toFixed(6) + ', ' + lng.toFixed(6));
+                                        
+                                        if (marker) {
+                                            map.removeLayer(marker);
+                                        }
+                                        
+                                        marker = L.marker([lat, lng]).addTo(map)
+                                            .bindPopup('<strong>' + result.display_name + '</strong><br>Lat: ' + lat.toFixed(6) + '<br>Lng: ' + lng.toFixed(6))
+                                            .openPopup();
+                                    }
+                                } else {
+                                    alert('Adresse non trouvée en Tunisie. Veuillez essayer avec une autre adresse tunisienne.');
+                                }
+                            },
+                            error: function() {
+                                alert('Erreur lors de la recherche. Veuillez réessayer.');
+                            }
+                        });
+                        }
+
+                        $('#searchButton').on('click', function() {
+                            $('#citySuggestions').hide();
+                            searchAddress();
+                        });
+
+                        $('#searchAddress').on('keypress', function(e) {
+                            if (e.which === 13) {
+                                e.preventDefault();
+                                $('#citySuggestions').hide();
+                                searchAddress();
+                            }
+                        });
+
+                        $('#searchAddress').on('input', function() {
+                            var query = $(this).val();
+                            showSuggestions(query);
+                        });
+
+                        $(document).on('click', function(e) {
+                            if (!$(e.target).closest('#searchAddress, #citySuggestions').length) {
+                                $('#citySuggestions').hide();
+                            }
+                        });
+
+                        mapInitialized = true;
+                    } catch (error) {
+                        console.error('Erreur lors de l\'initialisation de la carte:', error);
+                        setTimeout(initializeMap, 1000);
+                    }
+                }
+
+                // Attendre que Leaflet soit chargé avant d'initialiser la carte
+                function waitForLeaflet() {
+                    if (typeof L !== 'undefined') {
+                        // Attendre un peu plus pour s'assurer que tout est prêt
+                        setTimeout(function() {
+                            initializeMap();
+                        }, 100);
+                    } else {
+                        setTimeout(waitForLeaflet, 100);
+                    }
+                }
+
+                // Démarrer l'initialisation
+                waitForLeaflet();
+                </text>
+            }
+        });
+    </script>
+}
+

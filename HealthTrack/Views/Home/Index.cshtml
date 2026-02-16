@@ -1,0 +1,177 @@
+@{
+    ViewData["Title"] = "Accueil - HealthTrack";
+    var medecins = ViewBag.Medecins as List<HealthTrack.Models.Medecin> ?? new List<HealthTrack.Models.Medecin>();
+}
+
+<!-- Hero Section -->
+<section class="hero-section bg-gradient-hero text-white py-5" role="banner">
+    <div class="container">
+        <div class="row align-items-center" data-aos="fade-up">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Bienvenue sur HealthTrack</h1>
+                <p class="lead mb-4">Gérez vos rendez-vous médicaux en toute simplicité. Prenez rendez-vous avec nos médecins certifiés et suivez votre parcours de santé.</p>
+                <div class="d-flex gap-3">
+                    <a asp-controller="Account" asp-action="SignUp" class="btn btn-light btn-lg">
+                        <i class="fas fa-user-plus me-2"></i>S'inscrire
+                    </a>
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-sign-in-alt me-2"></i>Se connecter
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <i class="fas fa-heartbeat icon-decorative-lg" aria-hidden="true"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- À propos -->
+<section class="py-5 my-5" data-aos="fade-up">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">À propos de HealthTrack</h2>
+                <p class="lead text-muted">Votre plateforme de santé de confiance</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="card h-100 border-0 shadow-sm text-center p-4">
+                    <div class="mb-3">
+                        <i class="fas fa-calendar-check fa-3x icon-primary" aria-hidden="true"></i>
+                    </div>
+                    <h4>Prise de rendez-vous simple</h4>
+                    <p class="text-muted">Réservez facilement votre rendez-vous avec nos médecins en quelques clics.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="card h-100 border-0 shadow-sm text-center p-4">
+                    <div class="mb-3">
+                        <i class="fas fa-user-md fa-3x icon-secondary" aria-hidden="true"></i>
+                    </div>
+                    <h4>Médecins certifiés</h4>
+                    <p class="text-muted">Tous nos médecins sont validés par notre équipe d'administration.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="card h-100 border-0 shadow-sm text-center p-4">
+                    <div class="mb-3">
+                        <i class="fas fa-shield-alt fa-3x icon-primary" aria-hidden="true"></i>
+                    </div>
+                    <h4>Sécurisé et fiable</h4>
+                    <p class="text-muted">Vos données sont protégées et votre confidentialité est garantie.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Nos médecins -->
+<section class="py-5 bg-light bg-card" data-aos="fade-up" aria-labelledby="medecins-heading">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3" id="medecins-heading">Nos médecins</h2>
+                <p class="lead text-muted">Rencontrez nos professionnels de santé</p>
+            </div>
+        </div>
+        @if (medecins.Any())
+        {
+            <div class="row">
+                @foreach (var medecin in medecins)
+                {
+                    <div class="col-md-4 mb-4" data-aos="zoom-in">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center p-4">
+                                <div class="mb-3">
+                                    <i class="fas fa-user-md fa-4x icon-primary" aria-hidden="true"></i>
+                                </div>
+                                <h5 class="card-title">Dr. @medecin.User?.Prenom @medecin.User?.Nom</h5>
+                                <p class="text-muted mb-2">
+                                    <i class="fas fa-stethoscope me-2"></i>@medecin.Specialite
+                                </p>
+                                <p class="text-muted small">
+                                    <i class="fas fa-envelope me-2"></i>@medecin.User?.Email
+                                </p>
+                                @if (Context.Session.GetString("UserRole") == "Patient")
+                                {
+                                    <a asp-controller="RendezVous" asp-action="Create" asp-route-medecinId="@medecin.MedecinID" class="btn btn-primary btn-sm mt-2">
+                                        <i class="fas fa-calendar-plus me-2"></i>Prendre rendez-vous
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="text-center mt-4">
+                <a asp-controller="RendezVous" asp-action="ListeMedecins" class="btn btn-outline-primary">
+                    Voir tous les médecins <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info text-center">
+                <i class="fas fa-info-circle me-2"></i>Aucun médecin disponible pour le moment.
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Prendre rendez-vous -->
+<section class="py-5 my-5" data-aos="fade-up">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="display-5 fw-bold mb-4">Besoin de prendre un rendez-vous ?</h2>
+                <p class="lead text-muted mb-4">Inscrivez-vous dès maintenant et profitez de notre plateforme pour gérer vos rendez-vous médicaux.</p>
+                <a asp-controller="Account" asp-action="SignUp" class="btn btn-primary btn-lg">
+                    <i class="fas fa-user-plus me-2"></i>Créer un compte
+                </a>
+            </div>
+            <div class="col-lg-6 text-center">
+                <i class="fas fa-calendar-alt icon-secondary icon-decorative-sm" aria-hidden="true"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="py-5 bg-light bg-card" data-aos="fade-up" aria-labelledby="contact-heading">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3" id="contact-heading">Contactez-nous</h2>
+                <p class="lead text-muted">Nous sommes là pour vous aider</p>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-5">
+                        <div class="row text-center">
+                            <div class="col-md-4 mb-4">
+                                <i class="fas fa-envelope fa-3x mb-3 icon-primary" aria-hidden="true"></i>
+                                <h5>Email</h5>
+                                <p class="text-muted">contact@healthtrack.com</p>
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <i class="fas fa-phone fa-3x mb-3 icon-secondary" aria-hidden="true"></i>
+                                <h5>Téléphone</h5>
+                                <p class="text-muted">+33 1 23 45 67 89</p>
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <i class="fas fa-clock fa-3x mb-3 icon-primary" aria-hidden="true"></i>
+                                <h5>Horaires</h5>
+                                <p class="text-muted">Lun - Ven: 9h - 18h</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

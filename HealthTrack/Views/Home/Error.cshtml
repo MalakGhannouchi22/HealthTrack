@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "Erreur";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <h1 class="text-danger mb-4">
+                        <i class="fas fa-exclamation-triangle fa-3x"></i>
+                    </h1>
+                    <h2 class="text-danger mb-4">Une erreur s'est produite</h2>
+                    <p class="lead mb-4">
+                        Une erreur s'est produite lors du traitement de votre demande.
+                    </p>
+                    <p class="text-muted mb-4">
+                        Veuillez réessayer plus tard ou contacter l'administrateur si le problème persiste.
+                    </p>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">
+                        <i class="fas fa-home me-2"></i>Retour à l'accueil
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

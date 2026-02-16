@@ -1,0 +1,877 @@
+@{
+    ViewData["Title"] = "Prendre un rendez-vous - HealthTrack";
+    var medecins = ViewBag.Medecins as List<HealthTrack.Models.Medecin> ?? new List<HealthTrack.Models.Medecin>();
+    var specialites = ViewBag.Specialites as List<string> ?? new List<string>();
+}
+
+<style>
+    .rdv-container {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+        overflow: hidden;
+    }
+
+    .rdv-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .rdv-header h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+    }
+
+    .rdv-header p {
+        font-size: 1.1em;
+        opacity: 0.9;
+    }
+
+    .step-indicator {
+        display: flex;
+        justify-content: center;
+        padding: 20px;
+        background: #f8f9fa;
+        border-bottom: 2px solid #e0e0e0;
+    }
+
+    .step {
+        display: flex;
+        align-items: center;
+        margin: 0 20px;
+        padding: 10px 20px;
+        border-radius: 25px;
+        background: #e0e0e0;
+        color: #666;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+
+    .step.active {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        transform: scale(1.05);
+    }
+
+    .step.completed {
+        background: #10b981;
+        color: white;
+    }
+
+    .step-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        margin-right: 10px;
+        font-weight: bold;
+    }
+
+    .step-content {
+        padding: 40px;
+        min-height: 500px;
+    }
+
+    .step-content.hidden {
+        display: none;
+    }
+
+    /* Étape 1 : Filtre et Carte */
+    .medecin-section {
+        margin-bottom: 30px;
+        padding: 20px;
+        background: #f8f9fa;
+        border-radius: 12px;
+        border: 2px solid #e0e0e0;
+    }
+
+    .medecin-section label {
+        display: block;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 10px;
+        font-size: 1.1em;
+    }
+
+    .medecin-section label i {
+        color: #667eea;
+        margin-right: 8px;
+    }
+
+    .medecin-section select {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        font-size: 1em;
+        cursor: pointer;
+        transition: all 0.3s;
+        background: white;
+    }
+
+    .medecin-section select:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+    }
+
+    #map {
+        height: 500px;
+        width: 100%;
+        border-radius: 12px;
+        border: 2px solid #e0e0e0;
+        margin-top: 20px;
+    }
+
+    .no-medecin {
+        text-align: center;
+        padding: 40px;
+        color: #999;
+    }
+
+    .no-medecin i {
+        font-size: 4em;
+        margin-bottom: 20px;
+        opacity: 0.5;
+    }
+
+    /* Étape 2 : Calendrier */
+    .calendar-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .calendar-header h2 {
+        color: #333;
+        font-size: 1.8em;
+        margin: 0;
+    }
+
+    .nav-buttons {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 1em;
+        transition: all 0.3s;
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .legend {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-bottom: 20px;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 10px;
+    }
+
+    .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .legend-color {
+        width: 20px;
+        height: 20px;
+        border-radius: 4px;
+    }
+
+    .legend-color.available {
+        background: #10b981;
+    }
+
+    .legend-color.reserved {
+        background: #ef4444;
+    }
+
+    .legend-color.selected {
+        background: #667eea;
+    }
+
+    .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+
+    .calendar-day-header {
+        text-align: center;
+        font-weight: 600;
+        color: #666;
+        padding: 10px;
+        background: #f8f9fa;
+        border-radius: 8px;
+    }
+
+    .calendar-day {
+        aspect-ratio: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: 600;
+        background: white;
+    }
+
+    .calendar-day.available {
+        background: #d1fae5;
+        border-color: #10b981;
+        color: #065f46;
+    }
+
+    .calendar-day.available:hover {
+        background: #10b981;
+        color: white;
+        transform: scale(1.05);
+    }
+
+    .calendar-day.reserved {
+        background: #fee2e2;
+        border-color: #ef4444;
+        color: #991b1b;
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    .calendar-day.selected {
+        background: #667eea;
+        border-color: #764ba2;
+        color: white;
+        transform: scale(1.1);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .calendar-day.disabled {
+        background: #f3f4f6;
+        border-color: #d1d5db;
+        color: #9ca3af;
+        cursor: not-allowed;
+    }
+
+    .time-slots {
+        margin-top: 30px;
+        padding: 20px;
+        background: #f8f9fa;
+        border-radius: 12px;
+    }
+
+    .time-slots h3 {
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .time-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 10px;
+    }
+
+    .time-slot {
+        padding: 12px;
+        text-align: center;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+        background: white;
+        font-weight: 600;
+    }
+
+    .time-slot.available {
+        background: #d1fae5;
+        border-color: #10b981;
+        color: #065f46;
+    }
+
+    .time-slot.available:hover {
+        background: #10b981;
+        color: white;
+        transform: scale(1.05);
+    }
+
+    .time-slot.reserved {
+        background: #fee2e2;
+        border-color: #ef4444;
+        color: #991b1b;
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    .time-slot.selected {
+        background: #667eea;
+        border-color: #764ba2;
+        color: white;
+        transform: scale(1.1);
+    }
+
+    .confirm-section {
+        margin-top: 30px;
+        padding: 30px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 12px;
+        color: white;
+        text-align: center;
+    }
+
+    .confirm-section h3 {
+        margin-bottom: 15px;
+    }
+
+    .confirm-section p {
+        margin-bottom: 20px;
+        font-size: 1.1em;
+    }
+
+    .confirm-btn {
+        background: white;
+        color: #667eea;
+        border: none;
+        padding: 15px 40px;
+        border-radius: 25px;
+        font-size: 1.1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .confirm-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .back-btn {
+        background: #6b7280;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: all 0.3s;
+    }
+
+    .back-btn:hover {
+        background: #4b5563;
+    }
+
+    .spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid #f3f4f6;
+        border-top-color: #667eea;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 20px;
+    }
+
+    @@keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+</style>
+
+<div class="container my-5">
+                    @if (TempData["Error"] != null)
+                    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="fas fa-exclamation-circle me-2"></i>@TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>@TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+    <div class="rdv-container">
+        <div class="rdv-header">
+            <h1>📅 Prendre un Rendez-vous</h1>
+            <p>Choisissez votre médecin et votre créneau</p>
+        </div>
+
+        <!-- Indicateur d'étapes -->
+        <div class="step-indicator">
+            <div class="step active" id="step1Indicator">
+                <span class="step-number">1</span>
+                <span>Choisir un médecin</span>
+            </div>
+            <div class="step" id="step2Indicator">
+                <span class="step-number">2</span>
+                <span>Choisir date et heure</span>
+            </div>
+        </div>
+
+        <!-- ÉTAPE 1 : Sélection du médecin avec carte -->
+        <div id="step1" class="step-content">
+            <div class="medecin-section">
+                <label for="specialiteSelect">
+                    <i class="fas fa-filter"></i>Spécialité <span class="text-danger">*</span>
+                            </label>
+                <select id="specialiteSelect" required>
+                    <option value="">-- Sélectionnez une spécialité --</option>
+                    @foreach (var specialite in specialites)
+                                {
+                        <option value="@specialite">@specialite</option>
+                                }
+                            </select>
+                        </div>
+
+            <div id="mapContainer" style="display: none;">
+                <div id="map"></div>
+            </div>
+
+            <div class="no-medecin" id="noMedecinMessage">
+                <i class="fas fa-map-marker-alt"></i>
+                <p>Veuillez sélectionner une spécialité pour afficher les médecins sur la carte</p>
+            </div>
+        </div>
+
+        <!-- ÉTAPE 2 : Calendrier -->
+        <div id="step2" class="step-content hidden">
+                <button class="back-btn" id="backToStep1">
+                    <i class="fas fa-arrow-left me-2"></i>Retour
+                </button>
+
+                <div class="calendar-header">
+                    <h2 id="currentMonth"></h2>
+                    <div class="nav-buttons">
+                        <button class="btn" id="prevMonthBtn">← Précédent</button>
+                        <button class="btn" id="nextMonthBtn">Mois Suivant →</button>
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color available"></div>
+                        <span>Disponible</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color reserved"></div>
+                        <span>Réservé</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color selected"></div>
+                        <span>Sélectionné</span>
+                    </div>
+                </div>
+
+                <div class="calendar-grid" id="calendarGrid"></div>
+
+                <div class="time-slots" id="timeSlots" style="display: none;">
+                    <h3>Choisissez votre heure</h3>
+                    <div class="time-grid" id="timeGrid"></div>
+                        </div>
+
+            <div class="confirm-section" id="confirmSection" style="display: none;">
+                <h3>✓ Confirmer votre rendez-vous</h3>
+                <p id="confirmText"></p>
+                <form id="appointmentForm" method="post" asp-action="Create">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" id="hiddenMedecinId" name="medecinId" />
+                    <input type="hidden" id="hiddenDateRendezVous" name="dateRendezVous" />
+                    <button type="submit" class="confirm-btn" id="confirmBtn">
+                        Confirmer le Rendez-vous
+                        </button>
+                    </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script>
+        // Données globales
+        let allMedecins = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(medecins.Select(m => new {
+            MedecinID = m.MedecinID,
+            Nom = m.User?.Nom ?? "",
+            Prenom = m.User?.Prenom ?? "",
+            Specialite = m.Specialite ?? "",
+            Email = m.User?.Email ?? "",
+            Latitude = m.Latitude,
+            Longitude = m.Longitude
+        })));
+        
+        let selectedMedecinId = null;
+        let selectedDate = null;
+        let selectedTime = null;
+        let currentDate = new Date();
+        let currentYear = currentDate.getFullYear();
+        let currentMonth = currentDate.getMonth();
+        let calendarData = {};
+        let map = null;
+        let markers = [];
+
+        const monthNames = [
+            'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
+            'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'
+        ];
+
+        const dayNames = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
+
+        // Initialisation
+        $(document).ready(function() {
+            // Étape 1 : Filtre par spécialité
+            $('#specialiteSelect').on('change', function() {
+                const specialite = $(this).val();
+                if (specialite) {
+                    filterMedecinsBySpecialite(specialite);
+                } else {
+                    $('#mapContainer').hide();
+                    $('#noMedecinMessage').show();
+                    clearMap();
+                }
+            });
+
+            // Étape 2 : Navigation calendrier
+            $('#prevMonthBtn').on('click', function() {
+                currentMonth--;
+                if (currentMonth < 0) {
+                    currentMonth = 11;
+                    currentYear--;
+                }
+                loadCalendar();
+                resetSelection();
+            });
+
+            $('#nextMonthBtn').on('click', function() {
+                currentMonth++;
+                if (currentMonth > 11) {
+                    currentMonth = 0;
+                    currentYear++;
+                }
+                loadCalendar();
+                resetSelection();
+            });
+
+            // Bouton retour
+            $('#backToStep1').on('click', function() {
+                goToStep1();
+            });
+        });
+
+        // Filtrer les médecins par spécialité et afficher sur la carte
+        function filterMedecinsBySpecialite(specialite) {
+            const filteredMedecins = allMedecins.filter(m => m.Specialite === specialite && m.Latitude && m.Longitude);
+            
+            if (filteredMedecins.length === 0) {
+                $('#mapContainer').hide();
+                $('#noMedecinMessage').html('<i class="fas fa-map-marker-alt"></i><p>Aucun médecin avec localisation trouvé pour cette spécialité</p>').show();
+                return;
+            }
+
+            $('#noMedecinMessage').hide();
+            $('#mapContainer').show();
+            
+            // Initialiser la carte si nécessaire
+            if (!map) {
+                initializeMap();
+            }
+            
+            // Centrer la carte sur la Tunisie
+            map.setView([33.8869, 9.5375], 7);
+            
+            // Supprimer les anciens marqueurs
+            clearMap();
+            
+            // Ajouter les marqueurs
+            filteredMedecins.forEach(medecin => {
+                if (!medecin.Latitude || !medecin.Longitude) return;
+                const marker = L.marker([medecin.Latitude, medecin.Longitude]).addTo(map);
+                
+                const popupContent = `
+                    <div style="min-width: 200px; text-align: center;">
+                        <h4 style="margin: 0 0 10px 0; color: #667eea;">Dr. ${medecin.Prenom} ${medecin.Nom}</h4>
+                        <p style="margin: 5px 0;"><strong>Spécialité:</strong> ${medecin.Specialite}</p>
+                        <p style="margin: 5px 0;"><strong>Email:</strong> ${medecin.Email}</p>
+                        <button class="btn btn-primary" onclick="selectMedecin(${medecin.MedecinID})" style="margin-top: 10px; padding: 8px 20px; border: none; border-radius: 5px; cursor: pointer; background: #667eea; color: white;">
+                            Choisir ce médecin
+                        </button>
+                    </div>
+                `;
+                
+                marker.bindPopup(popupContent);
+                markers.push(marker);
+            });
+            
+            // Ajuster la vue pour voir tous les marqueurs
+            if (filteredMedecins.length > 0) {
+                const group = new L.featureGroup(markers);
+                map.fitBounds(group.getBounds().pad(0.1));
+            }
+        }
+
+        // Initialiser la carte Leaflet
+        function initializeMap() {
+            map = L.map('map').setView([33.8869, 9.5375], 7);
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors',
+                maxZoom: 19
+            }).addTo(map);
+        }
+
+        // Supprimer tous les marqueurs
+        function clearMap() {
+            markers.forEach(marker => map.removeLayer(marker));
+            markers = [];
+        }
+
+        // Sélectionner un médecin et passer à l'étape 2
+        function selectMedecin(medecinId) {
+            selectedMedecinId = medecinId;
+            goToStep2();
+        }
+
+        // Aller à l'étape 2
+        function goToStep2() {
+            $('#step1').addClass('hidden');
+            $('#step2').removeClass('hidden');
+            $('#step1Indicator').removeClass('active').addClass('completed');
+            $('#step2Indicator').addClass('active');
+            loadCalendar();
+        }
+
+        // Retour à l'étape 1
+        function goToStep1() {
+            $('#step2').addClass('hidden');
+            $('#step1').removeClass('hidden');
+            $('#step2Indicator').removeClass('active');
+            $('#step1Indicator').removeClass('completed').addClass('active');
+            resetSelection();
+        }
+
+        // Charger le calendrier
+        function loadCalendar() {
+            if (!selectedMedecinId) {
+                console.error('Aucun médecin sélectionné');
+                return;
+            }
+
+            // Mettre à jour le mois affiché
+            $('#currentMonth').text(`${monthNames[currentMonth]} ${currentYear}`);
+
+            // Afficher un indicateur de chargement
+            const grid = $('#calendarGrid');
+            grid.html('<div style="grid-column: 1 / -1; text-align: center; padding: 40px;"><div class="spinner"></div><p>Chargement du calendrier...</p></div>');
+
+            // Charger les données du calendrier depuis le serveur
+            $.ajax({
+                url: '@Url.Action("GetAvailableSlots", "RendezVous")',
+                method: 'GET',
+                data: {
+                    medecinId: selectedMedecinId,
+                    year: currentYear,
+                    month: currentMonth + 1
+                },
+                success: function(data) {
+                    if (data) {
+                        calendarData = data;
+                        renderCalendar();
+                    } else {
+                        grid.html('<div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: #999;"><p>Aucune donnée disponible</p></div>');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error('Erreur lors du chargement du calendrier:', error);
+                    grid.html('<div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: #ef4444;"><p>Erreur lors du chargement du calendrier. Veuillez réessayer.</p></div>');
+                }
+            });
+        }
+
+        // Rendre le calendrier
+        function renderCalendar() {
+            const grid = $('#calendarGrid');
+            grid.empty();
+
+            // Vérifier que calendarData existe
+            if (!calendarData || typeof calendarData !== 'object') {
+                calendarData = {};
+            }
+
+            // En-têtes des jours
+            dayNames.forEach(day => {
+                grid.append(`<div class="calendar-day-header">${day}</div>`);
+            });
+
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+            // Jours vides au début
+            for (let i = 0; i < firstDay; i++) {
+                grid.append('<div class="calendar-day disabled"></div>');
+            }
+
+            // Jours du mois
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const dayData = calendarData[dateStr] || {};
+                const reserved = Array.isArray(dayData.reserved) ? dayData.reserved : [];
+                const available = Array.isArray(dayData.available) ? dayData.available : [];
+                const isFullyBooked = reserved.length === 8; // 8h à 15h = 8 créneaux
+                const isPast = new Date(currentYear, currentMonth, day) < new Date().setHours(0, 0, 0, 0);
+
+                let dayClass = 'calendar-day';
+                if (isPast || isFullyBooked) {
+                    dayClass += ' disabled';
+                } else if (reserved.length > 0) {
+                    dayClass += ' available';
+                } else {
+                    dayClass += ' available';
+                }
+
+                if (selectedDate === dateStr) {
+                    dayClass += ' selected';
+                }
+
+                const dayElement = $(`<div class="${dayClass}" data-date="${dateStr}">${day}</div>`);
+                
+                if (!isPast && !isFullyBooked) {
+                    dayElement.on('click', function() {
+                        selectDate($(this).data('date'));
+                    });
+                }
+
+                grid.append(dayElement);
+            }
+        }
+
+        // Sélectionner une date
+        function selectDate(dateStr) {
+            selectedDate = dateStr;
+            selectedTime = null;
+            renderCalendar();
+            showTimeSlots(dateStr);
+        }
+
+        // Afficher les créneaux horaires
+        function showTimeSlots(dateStr) {
+            if (!calendarData || !calendarData[dateStr]) {
+                calendarData = calendarData || {};
+                calendarData[dateStr] = { available: [], reserved: [] };
+            }
+            const dayData = calendarData[dateStr];
+            
+            // Récupérer les heures réservées et disponibles
+            // Le serveur peut retourner 'reserved' ou 'occupiedHours', on gère les deux
+            let reserved = [];
+            if (Array.isArray(dayData.reserved)) {
+                reserved = dayData.reserved;
+            } else if (Array.isArray(dayData.occupiedHours)) {
+                reserved = dayData.occupiedHours;
+            }
+            
+            let available = [];
+            if (Array.isArray(dayData.available)) {
+                available = dayData.available;
+            } else if (Array.isArray(dayData.availableHours)) {
+                available = dayData.availableHours;
+            }
+            
+            // Debug: afficher les données reçues
+            console.log('Données pour', dateStr, ':', dayData);
+            console.log('Heures réservées:', reserved);
+            
+            const timeGrid = $('#timeGrid');
+            timeGrid.empty();
+
+            const hours = [8, 9, 10, 11, 12, 13, 14, 15];
+            hours.forEach(hour => {
+                const timeStr = `${dateStr}T${String(hour).padStart(2, '0')}:00:00`;
+                const isReserved = reserved.includes(hour);
+                const isSelected = selectedTime === hour;
+
+                let timeClass = 'time-slot';
+                if (isReserved) {
+                    timeClass += ' reserved';
+                } else {
+                    timeClass += ' available';
+                    if (isSelected) {
+                        timeClass += ' selected';
+                    }
+                }
+
+                const timeElement = $(`<div class="${timeClass}" data-hour="${hour}">${String(hour).padStart(2, '0')}:00</div>`);
+                
+                if (!isReserved) {
+                    timeElement.on('click', function() {
+                        selectTime($(this).data('hour'));
+                    });
+                }
+
+                timeGrid.append(timeElement);
+            });
+
+            $('#timeSlots').show();
+        }
+
+        // Sélectionner une heure
+        function selectTime(hour) {
+            selectedTime = hour;
+            showTimeSlots(selectedDate);
+            showConfirmSection();
+        }
+
+        // Afficher la section de confirmation
+        function showConfirmSection() {
+            if (selectedDate && selectedTime) {
+                const date = new Date(`${selectedDate}T${String(selectedTime).padStart(2, '0')}:00:00`);
+                const dateStr = date.toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+                const timeStr = `${String(selectedTime).padStart(2, '0')}:00`;
+
+                const medecin = allMedecins.find(m => m.MedecinID === selectedMedecinId);
+                if (medecin) {
+                    $('#confirmText').text(`Rendez-vous avec Dr. ${medecin.Prenom} ${medecin.Nom} (${medecin.Specialite}) le ${dateStr} à ${timeStr}`);
+                    
+                    $('#hiddenMedecinId').val(selectedMedecinId);
+                    $('#hiddenDateRendezVous').val(`${selectedDate}T${String(selectedTime).padStart(2, '0')}:00:00`);
+                    
+                    $('#confirmSection').show();
+                }
+            }
+        }
+
+        // Réinitialiser la sélection
+        function resetSelection() {
+            selectedDate = null;
+            selectedTime = null;
+            $('#timeSlots').hide();
+            $('#confirmSection').hide();
+        }
+    </script>
+}
